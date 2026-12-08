@@ -2,7 +2,7 @@
 
 [![FrontierStack MCP connector](https://glama.ai/mcp/connectors/app.frontierstack/frontierstack/badges/score.svg)](https://glama.ai/mcp/connectors/app.frontierstack/frontierstack)
 
-Skills, plugin manifests and setup notes for connecting AI agents (Claude, Codex, Cursor,
+Skills, plugin manifests and setup notes for connecting AI agents (Claude, Codex, Grok Build,
 Gemini, Grok, Hermes, OpenClaw, Amp, Paperclip and any MCP client) to **FrontierStack**.
 
 ## What FrontierStack is
@@ -134,16 +134,17 @@ it may reach (the app must be running), then add FrontierStack in ChatGPT: from 
 once the listing is approved, or today as a custom connector with the URL
 `https://frontierstack.app/plugin/mcp`. Sign in with your FrontierStack account when asked.
 
-### Cursor
+### Grok Build desktop app (formerly Cursor)
 
-Press **Add to Cursor**, then enable the server under Cursor Settings ▸ MCP. By hand, in
+Press **Add to the Grok Build desktop app** (or **Add to Grok Build**, which sets up the terminal
+and desktop apps together), then enable the server under Grok Build Settings ▸ MCP. By hand, in
 `~/.cursor/mcp.json` or a project's `.cursor/mcp.json`:
 
 ```json
 { "mcpServers": { "frontierstack": { "command": "${userHome}/Library/Application Support/FrontierStack/mcp-bridge", "args": [] } } }
 ```
 
-The Cursor plugin in `.cursor-plugin/` bundles the same server and the skills.
+The Grok Build plugin in `.cursor-plugin/` bundles the same server and the skills.
 
 ### Gemini CLI
 
@@ -159,7 +160,7 @@ Then `/mcp` in Gemini CLI should list `frontierstack`.
 
 ### Grok
 
-**Grok Build CLI:** press **Add to Grok**, or run
+**Grok Build CLI:** press **Add to Grok Build**, or run
 `grok mcp add frontierstack -- "$HOME/Library/Application Support/FrontierStack/mcp-bridge"`.
 Either writes `~/.grok/config.toml`:
 
@@ -248,7 +249,7 @@ Agent Skills can load the folders in `skills/`, for example with
 | `skills/frontierstack-network-admin/` | Network Administrator role: DNS, TLS, routers, firewall, VPN |
 | `.claude-plugin/` | Claude Code plugin and marketplace |
 | `.codex-plugin/` | Codex plugin (local bridge) |
-| `.cursor-plugin/` | Cursor plugin |
+| `.cursor-plugin/` | Grok Build plugin |
 | `gemini-extension.json`, `GEMINI.md` | Gemini CLI extension |
 | `server.json` | Official MCP Registry entry for the remote endpoint |
 | `glama.json` | Glama listing ownership |
